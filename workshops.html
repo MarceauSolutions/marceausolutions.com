@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Workshop for Office Teams | Marceau Solutions</title>
+    <meta name="description" content="A hands-on half-day AI workshop for small office teams in Southwest Florida. Your team leaves with five AI workflows working on their own email, documents and meeting notes, plus a one-page AI policy.">
+    
+    <link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32x32.png">
+    <link rel="icon" type="image/x-icon" href="/assets/images/brand/favicon.ico">
+    <link rel="canonical" href="https://marceausolutions.com/workshops.html">
+    
+    <meta property="og:title" content="AI for Your Office: Team Workshop | Marceau Solutions">
+    <meta property="og:description" content="A hands-on half-day workshop: five working AI workflows per person, plus a one-page AI policy for your firm.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://marceausolutions.com/workshops.html">
+    
+    <link rel="stylesheet" href="/assets/css/main.css">
+    
+    <style>
+        .web-hero {
+            padding: 10rem 0 6rem;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .web-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(201, 150, 60, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .web-badge {
+            background: rgba(201, 150, 60, 0.15);
+            border-color: rgba(201, 150, 60, 0.5);
+            color: var(--primary);
+        }
+        
+        .web-highlight {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .service-card {
+            background: var(--dark-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+        .price-card { background:var(--dark-secondary); border:1px solid var(--border); border-radius:16px; padding:2rem; }
+        .price-card.featured { border-color:var(--primary); }
+        .price-card .price { font-size:2.25rem; font-weight:700; color:var(--primary); margin:.5rem 0; }
+        .price-card ul { padding-left:1.1rem; color:var(--text-muted); font-size:.95rem; }
+        .price-card li { margin-bottom:.4rem; }
+        .agenda { max-width:760px; margin:0 auto; }
+        .agenda-item { display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--border); }
+        .agenda-time { color:var(--primary); font-weight:700; min-width:70px; }
+        .agenda-item p { margin:0; color:var(--text-muted); font-size:.95rem; }
+        .faq { max-width:760px; margin:0 auto; }
+        .faq h3 { font-size:1.1rem; margin:1.5rem 0 .5rem; }
+        .faq p { color:var(--text-muted); }
+        .form-wrap { max-width:640px; margin:0 auto; }
+
+        .contact-form {
+            background: var(--dark-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.5rem;
+        }
+        
+        .contact-form h3 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--dark);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-group select {
+            cursor: pointer;
+        }
+        
+        .contact-form .btn {
+            width: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .success-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1003;
+            background: rgba(0,0,0,0.8);
+            align-items: center;
+            justify-content: center;
+        }
+        .success-modal.active { display: flex; }
+        .success-modal-content {
+            background: var(--dark);
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 450px;
+            text-align: center;
+            animation: popIn 0.3s ease-out;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .success-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .success-modal-content h3 { color: var(--primary); margin-bottom: 1rem; }
+        .success-modal-content p { color: var(--text-secondary); margin-bottom: 1rem; }
+        .success-next {
+            background: var(--dark-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        .success-next a { color: var(--primary); }
+        @media (max-width: 900px) { .price-grid { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="/" class="nav-logo"><img src="/assets/images/brand/logo-full.jpg" alt="Marceau Solutions - Embrace the Pain & Defy the Odds" style="height: 50px; width: auto;"></a>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="/#services" class="nav-link">Services ▼</a>
+                    <div class="nav-dropdown">
+                        <a href="/web-development.html" class="nav-dropdown-item">
+                            <span class="nav-dropdown-icon web">💻</span>
+                            <span class="nav-dropdown-text">
+                                <span class="nav-dropdown-title">Websites</span>
+                                <span class="nav-dropdown-desc">Sites that book customers</span>
+                            </span>
+                        </a>
+                        <a href="/workshops.html" class="nav-dropdown-item">
+                            <span class="nav-dropdown-icon ai">🧑‍🏫</span>
+                            <span class="nav-dropdown-text">
+                                <span class="nav-dropdown-title">Team AI Workshop</span>
+                                <span class="nav-dropdown-desc">Half-day, for office teams</span>
+                            </span>
+                        </a>
+                        <a href="/ai-session.html" class="nav-dropdown-item">
+                            <span class="nav-dropdown-icon ai">🤖</span>
+                            <span class="nav-dropdown-text">
+                                <span class="nav-dropdown-title">Free AI Session</span>
+                                <span class="nav-dropdown-desc">45 minutes, no cost</span>
+                            </span>
+                        </a>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="/about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="/contact.html" class="nav-link">Contact</a></li>
+                <li class="nav-item"><a href="https://calendly.com/wmarceau/ai-services-discovery-call" class="nav-link nav-cta" target="_blank">Book a Call</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Hero -->
+    <section class="web-hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge web-badge">🧑‍🏫 Team AI Workshop</div>
+                <h1>AI for <span class="web-highlight">Your Office</span></h1>
+                <p class="hero-description">A hands-on half-day workshop for teams of 5 to 25. Everyone leaves with five AI workflows already working on their own email, documents, proposals and meeting notes, plus a one-page AI policy the owner can sign. At your office in Lee or Collier County, or on Zoom.</p>
+                <div class="hero-cta">
+                    <a href="https://calendly.com/wmarceau/ai-services-discovery-call" class="btn btn-primary btn-lg" target="_blank">Book a Short Call →</a>
+                    <a href="#ask" class="btn btn-secondary btn-lg">Ask a Question</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge web-badge">Why Teams Ask for This</span>
+                <h2>Your Team Is Already Using AI. Nobody Set the Rules.</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: rgba(201, 150, 60, 0.15); color: var(--primary);">🔒</div>
+                    <h3>Client data is at risk</h3>
+                    <p>Staff are pasting client information into free AI tools, and nobody has said what's allowed.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: rgba(201, 150, 60, 0.15); color: var(--primary);">⚖️</div>
+                    <h3>The gains don't spread</h3>
+                    <p>One or two people use AI well. Everyone else doesn't, so the time savings stay small.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: rgba(201, 150, 60, 0.15); color: var(--primary);">⏳</div>
+                    <h3>No time to figure it out</h3>
+                    <p>You know AI matters, but working out where it fits your office is one more project you don't have time for.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agenda -->
+    <section class="section" id="agenda">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge web-badge">The Half-Day</span>
+                <h2>Guardrails First, Then Speed</h2>
+                <p>About 3.5 hours with a break. Built around your team's real work, not generic demos.</p>
+            </div>
+            <div class="agenda">
+                <div class="agenda-item"><div class="agenda-time">30 min</div><div><h3 style="font-size:1.05rem;margin:0 0 .25rem">Rules first</h3><p>What never goes into AI (client SSNs, privileged facts, account numbers), free vs. business plans and who can train on your data, and the habit of checking before you send. Output: a one-page AI policy for your firm.</p></div></div>
+                <div class="agenda-item"><div class="agenda-time">40 min</div><div><h3 style="font-size:1.05rem;margin:0 0 .25rem">Email and client communication</h3><p>Replies drafted in your firm's voice, long threads summarized, difficult messages rewritten.</p></div></div>
+                <div class="agenda-item"><div class="agenda-time">40 min</div><div><h3 style="font-size:1.05rem;margin:0 0 .25rem">Documents and proposals</h3><p>First drafts from bullet notes, old proposals turned into templates, plain-English explanations for clients.</p></div></div>
+                <div class="agenda-item"><div class="agenda-time">40 min</div><div><h3 style="font-size:1.05rem;margin:0 0 .25rem">Meetings and SOPs</h3><p>Call notes turned into action items, and a process recorded once and turned into a written SOP.</p></div></div>
+                <div class="agenda-item"><div class="agenda-time">30 min</div><div><h3 style="font-size:1.05rem;margin:0 0 .25rem">Your team's prompt library</h3><p>Each person saves their five best prompts into one shared document.</p></div></div>
+                <div class="agenda-item"><div class="agenda-time">20 min</div><div><h3 style="font-size:1.05rem;margin:0 0 .25rem">30-day plan</h3><p>Each person picks two workflows to use daily, and the owner picks one number to track.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who / format -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: rgba(201, 150, 60, 0.15); color: var(--primary);">🏢</div>
+                    <h3>Who it's for</h3>
+                    <p>Owner-run offices of 5 to 25 people: CPAs and bookkeepers, small law firms, insurance agencies, title companies, property managers, financial advisors and agencies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: rgba(201, 150, 60, 0.15); color: var(--primary);">📍</div>
+                    <h3>Where and when</h3>
+                    <p>At your office on a weekday or a Saturday morning, or two shorter sessions on Zoom. I'm local to Southwest Florida and cover Lee and Collier.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: rgba(201, 150, 60, 0.15); color: var(--primary);">🧰</div>
+                    <h3>Tools</h3>
+                    <p>Whatever your firm uses or is allowed to use: ChatGPT, Claude, Microsoft Copilot or Gemini. If you don't have a policy yet, we write one together in the first half hour.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge web-badge">Pricing</span>
+                <h2>Simple, Flat Pricing</h2>
+                <p>50% deposit holds your date. The balance is due on the day.</p>
+            </div>
+            <div class="price-grid">
+                <div class="price-card featured">
+                    <h3>Founding Firm</h3>
+                    <div class="price">$750</div>
+                    <ul>
+                        <li>Up to 10 people</li>
+                        <li>Half-day workshop, team prompt library, one-page AI policy</li>
+                        <li>First 3 firms only, in exchange for a short testimonial and a before-and-after time survey</li>
+                    </ul>
+                </div>
+                <div class="price-card">
+                    <h3>Standard</h3>
+                    <div class="price">$1,500</div>
+                    <ul>
+                        <li>Up to 12 people (+$100 per extra person)</li>
+                        <li>Everything in the workshop</li>
+                        <li>Examples built in advance from three of your own documents</li>
+                    </ul>
+                </div>
+                <div class="price-card">
+                    <h3>Workshop + 30 Days</h3>
+                    <div class="price">$2,500</div>
+                    <ul>
+                        <li>Everything in Standard</li>
+                        <li>Two 1-hour check-ins, at day 14 and day 30</li>
+                        <li>Workflow fixes and a 30-day results report</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge web-badge">Who's Teaching</span>
+                <h2>William Marceau</h2>
+            </div>
+            <div class="faq">
+                <p>I'm a biomedical engineer (FGCU, Honors) who has worked in regulated settings where mistakes are expensive: medical device quality and hospital equipment. Most recently I built AI tools for an engineering firm that turned day-long drawing and document tasks into minutes, and I led its move to a business AI plan that keeps company data out of model training. I teach what worked there: check the output before it goes out, protect client data, and only then go fast.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge web-badge">Questions</span>
+                <h2>Common Questions</h2>
+            </div>
+            <div class="faq">
+                <h3>We handle confidential client information. Is this safe?</h3>
+                <p>That's the first module. We set the rules before anyone types anything, and your team practices on sample or scrubbed documents.</p>
+                <h3>Do we need to buy AI subscriptions?</h3>
+                <p>No. We'll cover which free and paid plans are worth it for an office your size, and which plans keep your data out of training.</p>
+                <h3>Can't we just watch YouTube?</h3>
+                <p>Videos teach the tool. This trains your team on your own documents, and they leave with a policy and a prompt library that already works.</p>
+                <h3>What happens after the workshop?</h3>
+                <p>Each person has a 30-day plan. If you choose the 30-day option, I check in at day 14 and day 30 and fix what isn't sticking.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form -->
+    <section class="section section-dark" id="ask">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge web-badge">Get in Touch</span>
+                <h2>Ask a Question or Hold a Date</h2>
+                <p>Prefer to talk? <a href="https://calendly.com/wmarceau/ai-services-discovery-call" target="_blank" style="color:var(--primary)">Book a short call</a>, or call or text <a href="tel:+12393985676" style="color:var(--primary)">(239) 398-5676</a>.</p>
+            </div>
+            <div class="form-wrap contact-form">
+                <form data-lead-form>
+                    <input type="hidden" name="source" value="website-workshops">
+                    <input type="hidden" name="service" value="workshop">
+                    <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden;" tabindex="-1">
+                        <label for="company_url">Company URL</label>
+                        <input type="text" id="company_url" name="company_url" tabindex="-1" autocomplete="off" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="you@yourfirm.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone (optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(239) 555-0123" pattern="[\d\s\-\+\(\)]*">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your firm, team size, and what you'd like help with</label>
+                        <textarea id="message" name="message" required placeholder="e.g. 8-person CPA firm in Fort Myers. Half the team uses ChatGPT, and we have no policy yet."></textarea>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                        <input type="checkbox" id="sms-consent" name="sms_consent" style="width: auto; margin-top: 4px;">
+                        <label for="sms-consent" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; font-weight: normal;">
+                            I agree to receive SMS/text messages from Marceau Solutions. Message frequency varies. Reply STOP to opt out. <a href="/privacy.html" style="color: var(--primary);">Privacy Policy</a>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg">Send</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo"><img src="/assets/images/brand/logo-full.jpg" alt="Marceau Solutions" style="height: 60px; width: auto; margin-bottom: 1rem;"></a>
+                    <p>Websites that book customers, plus practical AI for small businesses. Based in Naples, FL.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="/web-development.html">Websites</a></li>
+                        <li><a href="/workshops.html">Team AI Workshop</a></li>
+                        <li><a href="/ai-session.html">Free AI Session</a></li>
+                        <li><a href="/portfolio/">Recent Work</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about.html">About</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/terms.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Marceau Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-modal-content">
+            <div class="success-icon">✅</div>
+            <h3>Message Sent!</h3>
+            <p>Thanks. I read every message myself and will reply within 24 hours. Check your email for a confirmation.</p>
+            <p class="success-next"><strong>Want to talk sooner?</strong> <a href="https://calendly.com/wmarceau/ai-services-discovery-call" target="_blank">Book a short call</a></p>
+            <button class="btn btn-primary" onclick="closeSuccessModal()">Got It</button>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('navToggle').classList.toggle('active');
+            document.getElementById('navMenu').classList.toggle('active');
+            document.getElementById('navOverlay').classList.toggle('active');
+        }
+        window.addEventListener('scroll', () => {
+            document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+        });
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+    </script>
+    <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
