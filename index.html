@@ -70,7 +70,7 @@
         }
         
 
-        /* Hero headline: wide enough to read in 3 lines on desktop */
+        /* Hero headline: wide enough to read in about 4 lines on desktop */
         .hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.12; }
         .hero-container { position: relative; z-index: 1; }
 
@@ -86,11 +86,11 @@
         .demo-notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; background: #000; border-radius: 14px; }
         .demo-time { text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 3.2rem; color: #f5f0e6; line-height: 1; }
         .demo-date { text-align: center; color: var(--text-muted); font-size: .85rem; margin: .35rem 0 1.4rem; }
-        .demo-card, .demo-chip {
+        .js-motion .demo-card, .js-motion .demo-chip {
             opacity: 0; transform: translateY(-14px) scale(.97);
             transition: opacity .5s ease, transform .5s cubic-bezier(.2,.9,.3,1.2);
         }
-        .demo-card.on, .demo-chip.on { opacity: 1; transform: none; }
+        .js-motion .demo-card.on, .js-motion .demo-chip.on { opacity: 1; transform: none; }
         .demo-card {
             background: rgba(255,255,255,0.09); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: .8rem .9rem; margin-bottom: .7rem; text-align: left;
@@ -957,22 +957,22 @@
                 </div>
             </div>
             <div class="work-feature work-feature-flip">
-                <a class="work-feature-media" href="/edm-nights/" target="_blank" rel="noopener" aria-label="Open the EDM Nights event page">
+                <a class="work-feature-media" href="/edm-nights/" aria-label="Open the EDM Nights event page">
                     <img src="/assets/images/portfolio/edm-nights-feature.jpg" alt="EDM Nights event page: bold title over drifting animated particles" loading="lazy" width="1200" height="750">
                     <span class="work-badge">Event page</span>
                 </a>
                 <div class="work-feature-body">
-                    <p class="work-tag">Event landing page &middot; Nightlife &middot; Fort Myers</p>
+                    <p class="work-tag">Event landing page &middot; Nightlife &middot; Fort Myers &middot; April 2026</p>
                     <h3>EDM Nights at Elite Lounge</h3>
-                    <p>A promoter needed one page that sells tickets from a phone in a few seconds. I built a page that feels like the night itself: drifting animated particles, a live countdown to doors, ticket checkout embedded on the page, and one-tap sharing to send it to friends.</p>
+                    <p>A promoter needed one page that sold tickets from a phone in a few seconds. I built a page that felt like the night itself: drifting animated particles, a live countdown to doors, ticket checkout embedded on the page, and one-tap sharing to send it to friends. The event has passed; the page is still up to look around.</p>
                     <ul class="work-points">
-                        <li>Live countdown that switches to "the night is here" on event day</li>
-                        <li>Eventbrite checkout embedded, so buyers never leave the page</li>
+                        <li>Live countdown to doors, then "the night is here" once the event started</li>
+                        <li>Eventbrite checkout embedded, so buyers never left the page</li>
                         <li>Animated particle background, built to stay fast on phones</li>
                         <li>Share buttons, FAQ, and venue details in one scroll</li>
                     </ul>
                     <div class="work-actions">
-                        <a href="/edm-nights/" class="btn btn-primary" target="_blank" rel="noopener">See the event page &rarr;</a>
+                        <a href="/edm-nights/" class="btn btn-primary">See the event page &rarr;</a>
                     </div>
                 </div>
             </div>

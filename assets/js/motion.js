@@ -55,10 +55,10 @@
           ph: Math.random() * 6.28
         };
       }
-      var visible = true;
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
+      var running = false, raf = 0;
       function tick(t) {
-        if (visible) {
+        if (!running) return;
+        {
           ctx.clearRect(0, 0, W, H);
           for (var i = 0; i < sparks.length; i++) {
             var s = sparks[i];
@@ -73,11 +73,17 @@
             ctx.fill();
           }
         }
-        requestAnimationFrame(tick);
+        raf = requestAnimationFrame(tick);
       }
       size();
       window.addEventListener('resize', size);
-      requestAnimationFrame(tick);
+      // Draw only while the hero is on screen; stop the loop entirely otherwise.
+      var emberWatch = new IntersectionObserver(function (e) {
+        var on = e[0].isIntersecting;
+        if (on && !running) { running = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+        else if (!on) { running = false; cancelAnimationFrame(raf); }
+      });
+      emberWatch.observe(cv);
     });
   }
 
@@ -87,6 +93,7 @@
     var steps = demo.querySelectorAll('[data-step]');
     var show = function (n) { steps.forEach(function (s) { s.classList.toggle('on', +s.dataset.step <= n); }); };
     if (reduce) { show(99); return; }
+    document.documentElement.classList.add('js-motion'); // cards hide only once the script runs
     var n = 0;
     show(0);
     setInterval(function () { n = (n + 1) % 5; show(n); }, 1800);
