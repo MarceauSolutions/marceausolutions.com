@@ -69,6 +69,53 @@
             padding-top: 9rem;
         }
         
+
+        /* Hero headline: wide enough to read in 3 lines on desktop */
+        .hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.12; }
+        .hero-container { position: relative; z-index: 1; }
+
+        /* Inquiry demo (animated by /assets/js/motion.js) */
+        .inquiry-demo { display: flex; flex-direction: column; align-items: center; }
+        .demo-phone {
+            position: relative; width: 290px; height: 450px; border-radius: 42px;
+            background: linear-gradient(160deg, #3a3a3a 0%, #1c1c1c 60%, #2a2418 100%);
+            border: 2px solid rgba(201,150,60,0.55);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 60px rgba(201,150,60,0.12);
+            padding: 3.25rem 1rem 1rem; overflow: hidden;
+        }
+        .demo-notch { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; background: #000; border-radius: 14px; }
+        .demo-time { text-align: center; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 3.2rem; color: #f5f0e6; line-height: 1; }
+        .demo-date { text-align: center; color: var(--text-muted); font-size: .85rem; margin: .35rem 0 1.4rem; }
+        .demo-card, .demo-chip {
+            opacity: 0; transform: translateY(-14px) scale(.97);
+            transition: opacity .5s ease, transform .5s cubic-bezier(.2,.9,.3,1.2);
+        }
+        .demo-card.on, .demo-chip.on { opacity: 1; transform: none; }
+        .demo-card {
+            background: rgba(255,255,255,0.09); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: .8rem .9rem; margin-bottom: .7rem; text-align: left;
+        }
+        .demo-app { font-size: .7rem; color: var(--text-muted); margin-bottom: .25rem; }
+        .demo-title { font-weight: 700; color: #fff; font-size: .95rem; }
+        .demo-text { font-size: .8rem; color: var(--text-secondary); line-height: 1.4; margin-top: .15rem; }
+        .demo-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: .4rem; font-size: .78rem; color: #fff; background: rgba(201,150,60,0.12); border-radius: 8px; padding: .45rem .55rem; }
+        .demo-new { color: #1c1c1c; background: var(--primary); border-radius: 6px; padding: 0 .4rem; font-weight: 700; font-size: .65rem; align-self: center; }
+        .demo-chip { margin: .4rem auto 0; width: fit-content; font-size: .75rem; color: var(--primary-light); border: 1px solid rgba(201,150,60,0.5); border-radius: 50px; padding: .35rem .8rem; }
+        .demo-caption { margin-top: 1rem; font-size: .8rem; color: var(--text-muted); text-align: center; max-width: 290px; }
+
+        /* Recent work: second project row */
+        @media (max-width: 1024px) {
+            .stats-bar { display: grid; grid-template-columns: repeat(2, 1fr); }
+            .hero .hero-content { order: 1; }
+            .hero .hero-visual { order: 2; margin-top: 1rem; }
+        }
+        .work-feature + .work-feature { margin-top: 3rem; }
+        @media (min-width: 769px) {
+            .work-feature-flip { grid-template-columns: 1fr 1.1fr; }
+            .work-feature-flip .work-feature-media { order: 2; }
+            .work-feature-flip .work-feature-body { padding: 2rem 0 2rem 2rem; }
+        }
+
         /* Pain Points */
         .pain-points {
             background: var(--dark-secondary);
@@ -742,6 +789,7 @@
 
     <!-- Hero Section -->
     <section class="hero">
+        <canvas class="hero-embers" aria-hidden="true"></canvas>
         <div class="container hero-container">
             <div class="hero-content">
                 <div class="hero-badge">
@@ -783,7 +831,24 @@
                 </div>
             </div>
             <div class="hero-visual">
-                <div style="width: 350px; height: 400px; background: linear-gradient(135deg, var(--dark-secondary) 0%, var(--dark) 100%); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--primary); text-align: center; padding: 2rem;"><span style="font-size: 3rem; margin-bottom: 1rem;">📅</span><span style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">Every inquiry</span><span style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">in your inbox and your own Google Sheet, the moment it arrives</span></div>
+                <div class="inquiry-demo" aria-label="Example: what happens when someone fills out your booking form">
+                    <div class="demo-phone">
+                        <div class="demo-notch"></div>
+                        <div class="demo-time">9:41</div>
+                        <div class="demo-date">Tuesday</div>
+                        <div class="demo-card" data-step="1">
+                            <div class="demo-app">✉️ Email &middot; now</div>
+                            <div class="demo-title">New booking request</div>
+                            <div class="demo-text">Maria G. &middot; Kitchen remodel quote<br>Wants a call Friday morning</div>
+                        </div>
+                        <div class="demo-card demo-sheet" data-step="2">
+                            <div class="demo-app">📊 Your Google Sheet &middot; now</div>
+                            <div class="demo-row"><span>Maria G.</span><span>Remodel</span><span class="demo-new">NEW</span></div>
+                        </div>
+                        <div class="demo-chip" data-step="3">↩︎ Tap reply: it goes straight to Maria</div>
+                    </div>
+                    <p class="demo-caption">Example: what happens the moment someone fills out your booking form.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -867,8 +932,8 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-badge">Recent Work</span>
-                <h2>A Website I Just Launched</h2>
-                <p>Built for a fire performer in Florida. Open it and see for yourself.</p>
+                <h2>Sites I've Built</h2>
+                <p>A booking site for a fire performer and an event page for a Fort Myers EDM night. Open them and see for yourself.</p>
             </div>
             <div class="work-feature">
                 <a class="work-feature-media" href="https://flamesofpassionentertainment.com" target="_blank" rel="noopener" aria-label="Open the Flames of Passion website">
@@ -888,6 +953,26 @@
                     <div class="work-actions">
                         <a href="https://flamesofpassionentertainment.com" class="btn btn-primary" target="_blank" rel="noopener">See the live site &rarr;</a>
                         <a href="/portfolio/" class="btn btn-secondary">See all work</a>
+                    </div>
+                </div>
+            </div>
+            <div class="work-feature work-feature-flip">
+                <a class="work-feature-media" href="/edm-nights/" target="_blank" rel="noopener" aria-label="Open the EDM Nights event page">
+                    <img src="/assets/images/portfolio/edm-nights-feature.jpg" alt="EDM Nights event page: bold title over drifting animated particles" loading="lazy" width="1200" height="750">
+                    <span class="work-badge">Event page</span>
+                </a>
+                <div class="work-feature-body">
+                    <p class="work-tag">Event landing page &middot; Nightlife &middot; Fort Myers</p>
+                    <h3>EDM Nights at Elite Lounge</h3>
+                    <p>A promoter needed one page that sells tickets from a phone in a few seconds. I built a page that feels like the night itself: drifting animated particles, a live countdown to doors, ticket checkout embedded on the page, and one-tap sharing to send it to friends.</p>
+                    <ul class="work-points">
+                        <li>Live countdown that switches to "the night is here" on event day</li>
+                        <li>Eventbrite checkout embedded, so buyers never leave the page</li>
+                        <li>Animated particle background, built to stay fast on phones</li>
+                        <li>Share buttons, FAQ, and venue details in one scroll</li>
+                    </ul>
+                    <div class="work-actions">
+                        <a href="/edm-nights/" class="btn btn-primary" target="_blank" rel="noopener">See the event page &rarr;</a>
                     </div>
                 </div>
             </div>
@@ -1198,5 +1283,6 @@
         });
     </script>
     <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/motion.js" defer></script>
 </body>
 </html>

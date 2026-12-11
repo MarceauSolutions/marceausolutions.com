@@ -84,7 +84,10 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--text);
     overflow-wrap: break-word;
     word-wrap: break-word;
-    hyphens: auto;
+    /* No auto-hyphenation: it split big headline words across lines ("Cus-" / "tomers"). */
+    hyphens: manual;
+    -webkit-hyphens: manual;
+    text-wrap: balance;
 }
 
 h1 { font-size: clamp(1.75rem, 5vw, 4rem); }
@@ -415,7 +418,7 @@ a:hover {
 
 .hero-container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 4rem;
     align-items: center;
 }
@@ -997,4 +1000,14 @@ a:hover {
 @media (max-width: 900px) {
     .work-feature { grid-template-columns: 1fr; gap: 0; }
     .work-feature-body { padding: 1.5rem; }
+}
+
+
+/* ===== Motion (assets/js/motion.js) ===== */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+.hero-embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-embers { display: none; }
 }
