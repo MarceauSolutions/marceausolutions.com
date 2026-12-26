@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stories of Courage: A Coloring Book of 24 Brave Tales</title>
+<meta name="description" content="24 classic stories of courage to color: David and Goliath, Noah's Ark, Robin Hood, William Tell and more. Get 3 free printable pages.">
+<link rel="canonical" href="https://marceausolutions.com/courage/">
+<link rel="icon" type="image/svg+xml" href="/assets/images/brand/favicon.svg">
+<meta property="og:title" content="Stories of Courage: A Coloring Book of 24 Brave Tales">
+<meta property="og:description" content="Classic hero stories for kids 4-9, one virtue on every page. Get 3 free printable pages.">
+<meta property="og:image" content="https://marceausolutions.com/courage/img/share.jpg">
+<meta property="og:url" content="https://marceausolutions.com/courage/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --cream:#FBE7C4; --brown:#3A2410; --gold:#C9963C; --white:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; background:var(--cream); color:var(--brown); line-height:1.55; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  header.hero { padding:36px 0 28px; }
+  .hero-grid { display:grid; grid-template-columns:1fr; gap:28px; align-items:center; }
+  @media (min-width:820px) { .hero-grid { grid-template-columns:380px 1fr; } }
+  .cover { width:100%; height:auto; max-width:220px; margin:0 auto; display:block; border-radius:10px; box-shadow:0 10px 30px rgba(58,36,16,.25); }
+  @media (min-width:820px) { .cover { max-width:380px; } }
+  h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin:0 0 8px; }
+  .sub { font-size:1.15rem; margin:0 0 18px; }
+  ul.points { padding-left:1.1rem; margin:0 0 22px; }
+  ul.points li { margin:4px 0; }
+  .card { background:var(--white); border:2px solid var(--brown); border-radius:12px; padding:20px; }
+  .card h2 { margin:0 0 6px; font-size:1.3rem; }
+  form { display:grid; gap:10px; margin-top:10px; }
+  input[type=text], input[type=email] { width:100%; padding:12px; font-size:1rem; border:1.5px solid #b89a72; border-radius:8px; }
+  button, .btn { display:inline-block; text-align:center; background:var(--brown); color:var(--white); border:0; border-radius:8px; padding:13px 18px; font-size:1.05rem; font-weight:700; cursor:pointer; text-decoration:none; }
+  button[disabled] { opacity:.6; cursor:wait; }
+  .hp { position:absolute; left:-9999px; }
+  .small { font-size:.85rem; color:#6b5236; }
+  .done { display:none; margin-top:10px; }
+  .done.on { display:block; }
+  .done .btn { background:var(--gold); color:var(--brown); }
+  section { padding:30px 0; }
+  .pages { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  @media (min-width:820px) { .pages { grid-template-columns:repeat(3,1fr); } }
+  .pages figure { margin:0; background:var(--white); border:2px solid var(--brown); border-radius:8px; padding:8px; }
+  .pages img { width:100%; display:block; }
+  .pages figcaption { font-size:.9rem; text-align:center; margin-top:6px; font-weight:600; }
+  .buy { display:grid; gap:12px; grid-template-columns:1fr; }
+  @media (min-width:620px) { .buy { grid-template-columns:1fr 1fr; } }
+  .buy .btn.soon { background:#a58a68; cursor:default; }
+  .list { columns:2; font-size:.95rem; padding-left:1.1rem; }
+  @media (min-width:820px) { .list { columns:3; } }
+  footer { padding:28px 0 40px; font-size:.85rem; color:#6b5236; text-align:center; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <img class="cover" src="img/cover.jpg" alt="Stories of Courage coloring book cover: a young knight with a sword and shield on a hill at sunrise" width="900" height="1157">
+    <div>
+      <h1>Stories of Courage</h1>
+      <p class="sub">A coloring book of 24 brave tales for kids ages 4-9.</p>
+      <ul class="points">
+        <li>David and Goliath, Noah's Ark, Robin Hood, William Tell and 20 more</li>
+        <li>One virtue on every page: courage, kindness, honesty, forgiveness, teamwork</li>
+        <li>Big, simple pictures with a one-line lesson to talk about together</li>
+      </ul>
+      <div class="card" id="sample">
+        <h2>Get 3 free coloring pages</h2>
+        <p class="small" style="margin:0">David and Goliath, the Tortoise and the Hare, and the Three Billy Goats Gruff. Print them tonight.</p>
+        <form id="sample-form" novalidate>
+          <input type="text" name="name" placeholder="First name" autocomplete="given-name" required>
+          <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+          <input class="hp" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit">Send me the free pages</button>
+          <p class="small" style="margin:0">One email when new books come out. No spam; unsubscribe any time.</p>
+        </form>
+        <div class="done" id="sample-done" role="status">
+          <p id="sample-msg" style="margin:0 0 10px"></p>
+          <a class="btn" href="stories-of-courage-free-sample.pdf" download>Download the free pages (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>A look inside</h2>
+    <div class="pages">
+      <figure><img src="img/page-01.png" alt="Coloring page: young David with a sling facing the giant Goliath" loading="lazy"><figcaption>Courage: David and Goliath</figcaption></figure>
+      <figure><img src="img/page-13.png" alt="Coloring page: Noah building the ark as animals walk up the ramp" loading="lazy"><figcaption>Obedience: Noah Builds the Ark</figcaption></figure>
+      <figure><img src="img/page-17.png" alt="Coloring page: William Tell aiming his crossbow at an apple" loading="lazy"><figcaption>Focus: William Tell</figcaption></figure>
+      <figure><img src="img/page-22.png" alt="Coloring page: the big billy goat standing on the bridge facing the troll" loading="lazy"><figcaption>Boldness: The Three Billy Goats Gruff</figcaption></figure>
+      <figure><img src="img/page-05.png" alt="Coloring page: the tortoise crossing the finish line while the hare sleeps" loading="lazy"><figcaption>Perseverance: The Tortoise and the Hare</figcaption></figure>
+      <figure><img src="img/page-18.png" alt="Coloring page: Saint Martin on horseback sharing his cloak with a cold man" loading="lazy"><figcaption>Generosity: Saint Martin</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Get the whole book</h2>
+    <div class="buy">
+      <a class="btn soon" id="buy-amazon" aria-disabled="true">Paperback on Amazon: coming soon</a>
+      <a class="btn soon" id="buy-etsy" aria-disabled="true">Printable PDF on Etsy: coming soon</a>
+    </div>
+    <p class="small">Paperback: 8.5 x 11 in, single-sided pages so markers don't bleed through. Printable: instant download, print as many copies as your family or classroom needs.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>All 24 stories</h2>
+    <ul class="list">
+      <li>David and Goliath</li><li>The Sword in the Stone</li><li>Robin Hood</li><li>Androcles and the Lion</li>
+      <li>The Tortoise and the Hare</li><li>Odysseus and the Cyclops</li><li>Theseus and the Labyrinth</li><li>Daniel in the Lions' Den</li>
+      <li>Saint George and the Dragon</li><li>The Lion and the Mouse</li><li>Hercules</li><li>The Honest Woodcutter</li>
+      <li>Noah Builds the Ark</li><li>Joseph Forgives His Brothers</li><li>The Good Samaritan</li><li>Moses Parts the Sea</li>
+      <li>William Tell</li><li>Saint Martin Shares His Cloak</li><li>Horatius at the Bridge</li><li>Jason and the Argonauts</li>
+      <li>The Ant and the Grasshopper</li><li>The Three Billy Goats Gruff</li><li>The Emperor's New Clothes</li><li>The North Wind and the Sun</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Stories retold from public-domain fables, legends and Bible stories. Illustrations created with AI assistance.<br>
+    &copy; 2026 Marceau Solutions LLC &middot; <a href="/privacy.html" style="color:inherit">Privacy</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // Fill these in when the listings are live; buttons stay "coming soon" until then.
+  var LINKS = { amazon: '', etsy: '' };
+  [['amazon', 'buy-amazon', 'Buy the paperback on Amazon'], ['etsy', 'buy-etsy', 'Get the printable on Etsy']].forEach(function (b) {
+    var url = LINKS[b[0]], a = document.getElementById(b[1]);
+    if (url) { a.href = url; a.textContent = b[2]; a.classList.remove('soon'); a.removeAttribute('aria-disabled'); a.target = '_blank'; a.rel = 'noopener'; }
+  });
+
+  // Same lead backend as the rest of the site (Apps Script + Website Leads sheet).
+  var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbz9M86ck4pap5ND_3jIT0ea6uA7B4gmXHyBogQZgk5834bqBXxmJw0PL9AxYFUsHt6rjw/exec";
+  var params = new URLSearchParams(location.search);
+  var form = document.getElementById('sample-form');
+  var done = document.getElementById('sample-done');
+  var msg = document.getElementById('sample-msg');
+
+  function finish(saved) {
+    // The sample is free either way; only claim "you're on the list" when the save succeeded.
+    msg.textContent = saved
+      ? 'Thanks! Your free pages are ready. You are on the list for new books.'
+      : 'Your free pages are ready. (We could not save your email just now, so you are not on the list. That is OK.)';
+    form.style.display = 'none';
+    done.classList.add('on');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim(), email = form.email.value.trim();
+    if (!name || email.indexOf('@') < 1) { msg.textContent = ''; alert('Please add your first name and email.'); return; }
+    var btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    var data = {
+      site: 'courage', company_website: form.website_url.value,
+      name: name, email: email, website_url: form.website_url.value,
+      service: 'coloring-sample', message: 'Stories of Courage: requested 3 free pages',
+      page: location.pathname, ref: params.get('ref') || params.get('utm_source') || '',
+      utm_medium: params.get('utm_medium') || '', utm_campaign: params.get('utm_campaign') || ''
+    };
+    fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (r) { finish(res.ok && r.ok !== false); });
+      })
+      .catch(function () { finish(false); });
+  });
+})();
+</script>
+</body>
+</html>
